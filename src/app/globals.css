@@ -1,0 +1,153 @@
+/*
+  Tailwind entry point. Styling lives in utility classes in the components; this file only
+  configures Tailwind (theme tokens, animations, custom breakpoints) and sets element defaults with @apply.
+*/
+
+/* Layer order: Mantine sits between Tailwind's base and its utilities,
+   so utility classes can always override Mantine component styles. */
+@layer theme, base, mantine, components, utilities;
+
+@import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
+
+/* ---------------------------------------------------------------
+   Design tokens (values taken 1:1 from the original stylesheet)
+---------------------------------------------------------------- */
+@theme {
+  /* Bootstrap 5 breakpoints used by the original site */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+  --breakpoint-3xl: 1600px;
+
+  --font-sans: var(--font-rubik), sans-serif;
+  --font-button: Poppins, sans-serif;
+  --font-flaticon: var(--font-flaticon-face);
+
+  --color-primary: #1b8633;
+  --color-primary-dark: #146628;
+  --color-heading: #0c1020;
+  --color-body: #757f95;
+  --color-dark-text: #212529;
+  --color-secondary: #6c757d;
+  --color-border: #e1e6ee;
+  --color-surface: #f8fafc;
+  --color-light: #f8f9fa;
+
+  /* animate-* utilities */
+  --animate-fade-in-down: fade-in-down 1000ms ease-in-out both; /* sticky header slide-in */
+  --animate-tab-fade: tab-fade 150ms linear; /* tab panel fade */
+  --animate-shop-focus: shop-focus 3.2s ease-in-out infinite; /* hero shop button pulse */
+  --animate-shop-flow: shop-flow 2.9s ease-in-out infinite; /* hero shop button shimmer */
+
+  @keyframes fade-in-down {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes tab-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes shop-focus {
+    0%,
+    100% {
+      box-shadow: 0 18px 46px rgba(3, 20, 12, 0.28), inset 0 0 0 1px rgba(27, 134, 51, 0.18);
+    }
+    50% {
+      box-shadow: 0 22px 56px rgba(3, 20, 12, 0.34), 0 0 0 4px rgba(27, 134, 51, 0.08),
+        inset 0 0 0 1px rgba(27, 134, 51, 0.26);
+    }
+  }
+
+  @keyframes shop-flow {
+    0% {
+      left: -48%;
+      opacity: 0;
+    }
+    22% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      left: 118%;
+      opacity: 0;
+    }
+  }
+}
+
+/* Media queries the original uses that don't line up with a breakpoint */
+@custom-variant hero-mobile (@media (max-width: 768px));
+@custom-variant upto-lg (@media (max-width: 992px)); /* includes 992px, unlike max-lg */
+@custom-variant brand-compact (@media (max-width: 1092px));
+
+/* ---------------------------------------------------------------
+   Element defaults (Bootstrap reboot + theme), written with @apply
+---------------------------------------------------------------- */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  img {
+    @apply inline align-middle transition-all duration-300 ease-[ease-out];
+  }
+
+  a {
+    @apply text-primary no-underline transition-all duration-300 ease-[ease-out] hover:text-primary;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply mb-2 leading-[1.2] font-medium text-heading;
+  }
+
+  h1 {
+    @apply text-[40px];
+  }
+  h2 {
+    @apply text-[35px];
+  }
+  h3 {
+    @apply text-[28px];
+  }
+  h4 {
+    @apply text-[22px];
+  }
+  h5 {
+    @apply text-[18px];
+  }
+  h6 {
+    @apply text-[16px];
+  }
+
+  p {
+    @apply mb-[15px] text-[16px] leading-[1.75];
+  }
+
+  ::selection {
+    @apply bg-primary text-white text-shadow-none;
+  }
+
+  section[id] {
+    @apply scroll-mt-[30px];
+  }
+}
