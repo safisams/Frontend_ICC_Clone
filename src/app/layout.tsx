@@ -14,7 +14,7 @@ const rubik = Rubik({
 
 // Icon font from the original site (used by the Icon component as `font-flaticon`)
 const flaticon = localFont({
-  src: "../fonts/flaticon.woff2",
+  src: "../../public/assets/fonts/flaticon.woff2",
   variable: "--font-flaticon-face",
   display: "block",
   adjustFontFallback: false,
@@ -29,6 +29,11 @@ export const metadata: Metadata = {
     "ICC Communication, broadband internet, internet service provider, ISP Bangladesh, fiber internet, wireless internet, satellite internet, corporate connectivity, high speed internet, MPLS VPN, rural internet, IP telephony",
   authors: [{ name: "ICC Communication Ltd" }],
   robots: "index, follow",
+  // Favicon and iOS home-screen icon (files in public/assets/img)
+  icons: {
+    icon: { url: "/assets/img/icon.png", type: "image/png", sizes: "114x114" },
+    apple: { url: "/assets/img/apple-icon.png", type: "image/png", sizes: "114x114" },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
