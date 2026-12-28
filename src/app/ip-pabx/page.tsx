@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { pageMetadata } from "@/lib/metadata";
 import { PabxPlans } from "./_components/PabxPlans";
@@ -26,12 +24,9 @@ export const metadata = pageMetadata({
 
 export default function IpPabxPage() {
   return (
-    <>
-      <Header variant="page" />
+    <SiteShell>
       <PageBanner title="IP-PABX" crumbs={[{ label: "Home", href: "/" }, { label: "IP-PABX" }]} />
       <PabxPlans />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

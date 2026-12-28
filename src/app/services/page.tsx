@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { pageMetadata } from "@/lib/metadata";
 import { ServicesCatalog } from "./_components/ServicesCatalog";
@@ -24,14 +22,11 @@ export const metadata = pageMetadata({
 });
 
 export default function ServicesPage() {
+  // The original highlights "contacts" in the menu on this page
   return (
-    <>
-      {/* The original highlights "contacts" in the menu on this page */}
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <PageBanner title="Our Services" crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
       <ServicesCatalog />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

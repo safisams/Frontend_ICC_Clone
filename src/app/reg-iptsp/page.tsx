@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { EmbedFrame } from "@/components/ui/EmbedFrame";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -23,18 +21,15 @@ export const metadata = pageMetadata({
 });
 
 export default function RegIptspPage() {
+  // The original highlights "contacts" in the menu on this page
   return (
-    <>
-      {/* The original highlights "contacts" in the menu on this page */}
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <EmbedFrame
         src="https://iccfios.net/icc-form/"
         title="IPTSP registration form"
         wrapperClassName="pt-12"
         className="h-[800px]"
       />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

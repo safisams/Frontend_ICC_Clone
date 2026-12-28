@@ -4,7 +4,8 @@ import { Tabs } from "@mantine/core";
 import clsx from "clsx";
 import { Fragment } from "react";
 import { Container } from "@/components/ui/Container";
-import { REGISTER_URL, serviceCategories, type ServiceItem, type ServiceTab } from "@/data/services";
+import { REGISTER_URL, serviceCategories, serviceTabId, type ServiceCategory, type ServiceItem, type ServiceTab } from "@/data/services";
+import { useHashTarget } from "@/lib/useHashTarget";
 
 const focusRing = "focus-visible:shadow-[0_0_0_0.25rem_rgba(27,134,51,0.25)] focus-visible:outline-0";
 
@@ -82,14 +83,21 @@ function ServiceTabContent({ tab }: { tab: ServiceTab }) {
   );
 }
 
-/** "Comprehensive Digital & Connectivity Solutions": category pills, each with its own side tabs. */
+const tabIds = serviceCategories.flatMap((category) => category.tabs.map((tab) => serviceTabId(category, tab)));
+
+/** "Comprehensive Digital & Connectivity Solutions": category pills, each with its own side tabs. "/services#<tab id>" opens a tab. */
 export function ServicesCatalog() {
+  const linked = useHashTarget(tabIds, "services");
+  const linkedTab = (category: ServiceCategory) => category.tabs.find((tab) => serviceTabId(category, tab) === linked);
+  const openCategory = serviceCategories.find(linkedTab) ?? serviceCategories[0];
+
   return (
     <section id="services" className="bg-light py-6 lg:py-15">
       <Container>
         <h2 className="mb-10 text-center">Comprehensive Digital &amp; Connectivity Solutions</h2>
 
-        <Tabs unstyled keepMountedMode="display-none" defaultValue={serviceCategories[0].label}>
+        {/* The key starts the tabs over with the linked tab open */}
+        <Tabs key={linked} unstyled keepMountedMode="display-none" defaultValue={openCategory.label}>
           <Tabs.List className="mb-6 flex flex-wrap justify-center lg:mb-12">
             {serviceCategories.map((category) => (
               <Tabs.Tab key={category.label} value={category.label} className={pillClass}>
@@ -104,7 +112,7 @@ export function ServicesCatalog() {
                 unstyled
                 keepMountedMode="display-none"
                 orientation="vertical"
-                defaultValue={category.tabs[0].label}
+                defaultValue={(linkedTab(category) ?? category.tabs[0]).label}
                 className="lg:flex lg:items-start"
               >
                 <Tabs.List className="flex flex-wrap upto-lg:mb-6 lg:mr-12 lg:block lg:min-w-[220px]">

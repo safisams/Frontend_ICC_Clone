@@ -1,3 +1,4 @@
+import { AppShellFooter } from "@mantine/core";
 import Link from "next/link";
 import clsx from "clsx";
 import type { ReactNode } from "react";
@@ -104,9 +105,10 @@ async function CopyrightYear() {
   return new Date().getUTCFullYear();
 }
 
+/** Site footer. Must be rendered inside AppShell (see SiteShell). */
 export function Footer() {
   return (
-    <footer>
+    <AppShellFooter className="static">
       <div className="border-t border-border bg-surface">
         <Container>
           <div className="flex flex-wrap lg:flex-nowrap lg:gap-x-[30px] 2xl:gap-x-0">
@@ -220,6 +222,6 @@ export function Footer() {
           </div>
         </Container>
       </div>
-    </footer>
+    </AppShellFooter>
   );
 }

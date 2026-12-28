@@ -3,11 +3,19 @@
 import { Accordion } from "@mantine/core";
 import { useState } from "react";
 import type { Faq } from "@/data/home";
+import { useHashTarget } from "@/lib/useHashTarget";
 
 type FaqAccordionProps = { items: Faq[]; defaultOpen: string };
 
-/** One FAQ column. Only one item per column can be open, like the original Bootstrap accordion. */
+/** One FAQ column. A link to an item's id (e.g. "/#faq3", used by the site search) opens that item. */
 export function FaqAccordion({ items, defaultOpen }: FaqAccordionProps) {
+  const linked = useHashTarget(items.map(({ id }) => id));
+  // The key starts the accordion over with the linked item open
+  return <FaqItems key={linked} items={items} defaultOpen={linked ?? defaultOpen} />;
+}
+
+/** Only one item per column can be open, like the original Bootstrap accordion. */
+function FaqItems({ items, defaultOpen }: FaqAccordionProps) {
   const [openItem, setOpenItem] = useState<string | null>(defaultOpen);
 
   return (
@@ -29,7 +37,7 @@ export function FaqAccordion({ items, defaultOpen }: FaqAccordionProps) {
       }}
     >
       {items.map(({ id, question, answer }) => (
-        <Accordion.Item key={id} value={id}>
+        <Accordion.Item key={id} id={id} value={id} className="scroll-mt-[120px]">
           <Accordion.Control chevron={<i className={`fa-solid ${openItem === id ? "fa-minus" : "fa-plus"}`} />}>
             {question}
           </Accordion.Control>

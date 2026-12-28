@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { LegalContent } from "@/components/ui/LegalContent";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { privacyPolicy } from "@/data/legal";
@@ -26,12 +24,9 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <PageBanner title="Privacy Policy" crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
       <LegalContent document={privacyPolicy} />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

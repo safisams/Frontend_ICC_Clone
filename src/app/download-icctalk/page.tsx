@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { EmbedFrame } from "@/components/ui/EmbedFrame";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -27,15 +25,12 @@ export const metadata = pageMetadata({
 
 export default function DownloadIccTalkPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <EmbedFrame
         src="https://onnetbdit.com/icctalk/"
         title="Download ICC Talk"
         className="h-[2300px] upto-lg:h-[2850px]"
       />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

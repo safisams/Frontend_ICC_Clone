@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { About } from "./_components/About";
 import { Brands } from "./_components/Brands";
 import { Concerns } from "./_components/Concerns";
@@ -11,19 +9,14 @@ import { Services } from "./_components/Services";
 
 export default function HomePage() {
   return (
-    <>
-      <section className="relative">
-        <Header activeHref="/" />
-        <Hero />
-      </section>
+    <SiteShell headerVariant="overlay" activeHref="/">
+      <Hero />
       <Packages />
       <Brands />
       <About />
       <Services />
       <Faq />
       <Concerns />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

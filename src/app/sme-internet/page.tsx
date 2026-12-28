@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { pageMetadata } from "@/lib/metadata";
 import { SmePlans } from "./_components/SmePlans";
@@ -25,12 +23,9 @@ export const metadata = pageMetadata({
 
 export default function SmeInternetPage() {
   return (
-    <>
-      <Header variant="page" />
+    <SiteShell>
       <PageBanner title="SME Internet" crumbs={[{ label: "Home", href: "/" }, { label: "SME Internet" }]} />
       <SmePlans />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

@@ -14,7 +14,7 @@ export function DesktopNav({ links, activeHref }: { links: NavLink[]; activeHref
               href={link.href}
               {...linkTarget(link)}
               className={clsx(
-                "relative z-[1] inline-flex px-[14px] py-[30px] text-[14px] leading-none font-medium uppercase group-hover:text-primary",
+                "relative z-[1] inline-flex px-[14px] max-[1310px]:px-[8px] py-[30px] text-[14px] leading-none font-medium uppercase group-hover:text-primary",
                 link.href === activeHref ? "text-primary" : "text-heading",
               )}
             >

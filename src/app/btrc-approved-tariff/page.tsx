@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { EmbedFrame } from "@/components/ui/EmbedFrame";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -26,11 +24,8 @@ export const metadata = pageMetadata({
 
 export default function BtrcApprovedTariffPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <EmbedFrame src="/assets/docs/btrc-approved-tariff.pdf" title="BTRC approved tariff" className="h-[3500px]" />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

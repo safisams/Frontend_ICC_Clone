@@ -1,32 +1,48 @@
 "use client";
 
-import { useDisclosure, useWindowScroll } from "@mantine/hooks";
+import { AppShellHeader } from "@mantine/core";
+import { useDisclosure, useHotkeys, useWindowScroll } from "@mantine/hooks";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import clsx from "clsx";
+import { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { mainNav } from "@/data/navigation";
 import { DesktopNav } from "./DesktopNav";
 import { MobileMenu } from "./MobileMenu";
 import { TopBar } from "./TopBar";
 
+const SearchDialog = dynamic(() => import("@/components/search/SearchDialog").then((mod) => mod.SearchDialog), {
+  ssr: false,
+});
+
 /** Scroll distance (px) after which the header sticks to the top, same as the original site. */
 const STICKY_OFFSET = 245;
 
-type HeaderProps = {
+export type HeaderProps = {
   /** "overlay": white pill floating over the home hero. "page": top bar + plain menu on inner pages. */
   variant?: "overlay" | "page";
   /** href of the menu item to highlight (none when omitted). */
   activeHref?: string;
 };
 
+/** Site header. Must be rendered inside AppShell (see SiteShell). */
 export function Header({ variant = "overlay", activeHref }: HeaderProps) {
   const [scroll] = useWindowScroll();
   const [menuOpened, menu] = useDisclosure(false);
+  const [searchOpened, setSearchOpened] = useState(false);
+  // Stays true after the first use, so the dialog is loaded once and can animate out
+  const [searchLoaded, setSearchLoaded] = useState(false);
+  const openSearch = () => {
+    setSearchLoaded(true);
+    setSearchOpened(true);
+  };
+  useHotkeys([["mod+K", openSearch]]);
   const isSticky = scroll.y >= STICKY_OFFSET;
   const overlay = variant === "overlay";
 
   return (
-    <header className={clsx(overlay && "absolute z-[3] w-full")}>
+    <AppShellHeader className={overlay ? "absolute bg-transparent" : "static"}>
       {!overlay && <TopBar />}
       {/* Fills the gap the menu leaves when it becomes fixed (original's #header-top-fixed) */}
       {isSticky && <div className="h-[95px]" />}
@@ -52,6 +68,15 @@ export function Header({ variant = "overlay", activeHref }: HeaderProps) {
             >
               <i className="fas fa-bars" />
             </button>
+            <button
+              type="button"
+              aria-label="Search"
+              title="Search (Ctrl+K)"
+              onClick={openSearch}
+              className="float-right mt-4 mr-2 size-[38px] text-center text-[18px] leading-none text-heading hover:text-primary xl:mt-[18px] xl:mr-0"
+            >
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+            </button>
 
             <nav className="flex flex-wrap items-center justify-start max-lg:justify-between">
               <div>
@@ -66,6 +91,7 @@ export function Header({ variant = "overlay", activeHref }: HeaderProps) {
       </div>
 
       <MobileMenu opened={menuOpened} onClose={menu.close} links={mainNav} activeHref={activeHref} />
-    </header>
+      {searchLoaded && <SearchDialog opened={searchOpened} onClose={() => setSearchOpened(false)} />}
+    </AppShellHeader>
   );
 }

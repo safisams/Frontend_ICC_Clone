@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { EmbedFrame } from "@/components/ui/EmbedFrame";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { pageMetadata } from "@/lib/metadata";
@@ -30,8 +28,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <PageBanner title="Contact us" crumbs={[{ label: "Home", href: "/" }, { label: "Contact us" }]} />
       <div className="bg-light pt-12 lg:pt-20">
         <HotlineCard />
@@ -45,8 +42,6 @@ export default function ContactPage() {
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
       />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

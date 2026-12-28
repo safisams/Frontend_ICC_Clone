@@ -27,6 +27,13 @@ export type ServiceTab = {
 
 export type ServiceCategory = { label: string; tabs: ServiceTab[] };
 
+/** The tab's #hash on /services, e.g. "solution-public-sector". */
+export const serviceTabId = (category: ServiceCategory, tab: ServiceTab) =>
+  `${category.label} ${tab.label}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export const REGISTER_URL = "/register";
 
 // The original page ships this editor's note as visible text.

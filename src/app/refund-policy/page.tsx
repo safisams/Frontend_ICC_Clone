@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { LegalContent } from "@/components/ui/LegalContent";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { refundPolicy } from "@/data/legal";
@@ -26,12 +24,9 @@ export const metadata = pageMetadata({
 
 export default function RefundPolicyPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/contact" />
+    <SiteShell activeHref="/contact">
       <PageBanner title="Refund Policy" crumbs={[{ label: "Home", href: "/" }, { label: "Refund Policy" }]} />
       <LegalContent document={refundPolicy} className="mt-12 mb-12 md:mb-25" />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }

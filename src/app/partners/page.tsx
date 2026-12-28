@@ -1,6 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { pageMetadata } from "@/lib/metadata";
 import { PartnerGroups } from "./_components/PartnerGroups";
@@ -27,12 +25,9 @@ export const metadata = pageMetadata({
 
 export default function PartnersPage() {
   return (
-    <>
-      <Header variant="page" activeHref="/partners" />
+    <SiteShell activeHref="/partners">
       <PageBanner title="Partners" crumbs={[{ label: "Home", href: "/" }, { label: "Partners" }]} />
       <PartnerGroups />
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    </SiteShell>
   );
 }
